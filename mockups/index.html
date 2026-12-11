@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tailender — Mockups v1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --amber:#FFB020; --red:#FF453A; --green:#34D399;
+  --r1:#5AA9FF; --r2:#FF7A5C; --r3:#3DD9A0; --r4:#B98CFF; --r5:#FF6FB1; --r6:#4FD6E8; --r7:#B8E05A; --r8:#E8C39E;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0A0B0C;color:#F2F2EE;font-family:Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding:64px 48px 120px}
+.mono{font-family:"Geist Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ---------- canvas header ---------- */
+.intro{max-width:1240px;margin:0 auto 72px;display:grid;grid-template-columns:1.1fr 1fr;gap:56px}
+.brand{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:600;letter-spacing:-.02em}
+.intro h1{font-size:48px;line-height:1.05;letter-spacing:-.035em;font-weight:600;margin:28px 0 16px}
+.intro p.lead{color:#9A9EA5;font-size:17px;line-height:1.55;max-width:560px}
+.principles{margin-top:28px;display:grid;gap:10px}
+.principles div{display:flex;gap:14px;font-size:15px;color:#C9CBCF}
+.principles b{color:#F2F2EE;font-weight:500;min-width:170px}
+.tokens{background:#121316;border:1px solid rgba(255,255,255,.07);border-radius:24px;padding:28px;display:grid;gap:22px;align-content:start}
+.tokens .lbl{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#7C8087;margin-bottom:10px}
+.sw-row{display:flex;gap:10px;flex-wrap:wrap}
+.sw{width:64px}
+.sw i{display:block;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.08)}
+.sw span{display:block;font-size:11px;color:#8A8E95;margin-top:6px}
+.dots{display:flex;gap:8px}
+.dots i{width:26px;height:26px;border-radius:50%;display:block}
+.typesample{display:flex;align-items:baseline;gap:18px}
+.typesample .big{font-size:56px;font-weight:500}
+.typesample .ui{font-size:15px;color:#9A9EA5;line-height:1.5}
+
+/* ---------- canvas grid ---------- */
+.canvas{max-width:1900px;margin:0 auto;display:flex;flex-wrap:wrap;gap:72px 56px;justify-content:center}
+.frame{width:390px}
+.cap{margin-bottom:22px}
+.cap .n{font-size:12px;color:#6F737A;letter-spacing:.1em}
+.cap h3{font-size:18px;font-weight:600;letter-spacing:-.01em;margin:4px 0 4px}
+.cap p{font-size:13.5px;color:#8A8E95;line-height:1.45;min-height:40px}
+
+/* ---------- phone ---------- */
+.phone{position:relative;width:390px;height:844px;border-radius:54px;overflow:hidden;background:var(--bg);color:var(--text);
+  box-shadow:0 0 0 10px #000,0 0 0 11px #2B2C2F,0 40px 80px -20px rgba(0,0,0,.7)}
+.night{--bg:#0C0D0F;--s1:#15171A;--s2:#1E2125;--s3:#2A2D32;--line:rgba(255,255,255,.08);--text:#F2F2EE;--mute:#8A8E95;--onprimary:#0C0D0F;
+  --map-bg:#0F1114;--map-contour:rgba(255,255,255,.035);--map-road:#1C1F23;--map-major:#24282D;--map-water:#11202B;--route:rgba(242,242,238,.38);--route-done:#F2F2EE}
+.day{--bg:#F6F5F1;--s1:#FFFFFF;--s2:#EFEEE9;--s3:#E4E2DC;--line:rgba(17,18,20,.09);--text:#111214;--mute:#6A6E75;--onprimary:#F6F5F1;
+  --map-bg:#ECEAE4;--map-contour:rgba(0,0,0,.04);--map-road:#FFFFFF;--map-major:#FBFAF7;--map-water:#CFE0E8;--route:rgba(17,18,20,.32);--route-done:#111214}
+.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:124px;height:36px;background:#000;border-radius:20px;z-index:50}
+.status{position:relative;z-index:40;height:54px;display:flex;align-items:center;justify-content:space-between;padding:6px 34px 0 40px;font-size:16px;font-weight:600}
+.status .r{display:flex;gap:6px;align-items:center}
+.status svg{height:12px}
+.pad{padding:8px 20px 0}
+.homebar{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:var(--text);opacity:.85;z-index:60}
+
+/* common bits */
+.row{display:flex;align-items:center}
+.between{justify-content:space-between}
+.gap8{gap:8px}.gap10{gap:10px}.gap12{gap:12px}
+.label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);font-weight:500}
+.muted{color:var(--mute)}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:24px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px;border-radius:14px;background:var(--s2);font-size:12.5px;font-weight:500;color:var(--text)}
+.btn{height:56px;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:600;border:none;width:100%}
+.btn.primary{background:var(--text);color:var(--onprimary)}
+.btn.ghost{background:var(--s2);color:var(--text)}
+.btn.amber{background:var(--amber);color:#1A1203}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;font-weight:600;color:#0C0D0F;flex:none}
+.stack{display:flex}
+.stack .av{width:28px;height:28px;font-size:11px;border:2.5px solid var(--s1);margin-left:-8px}
+.stack .av:first-child{margin-left:0}
+.stack .more{background:var(--s3);color:var(--text)}
+.h-title{font-size:28px;font-weight:600;letter-spacing:-.03em;line-height:1.1}
+.sec{margin-top:26px}
+.sec > .label{margin-bottom:12px;display:block}
+.navrow{height:44px;display:flex;align-items:center;justify-content:space-between;font-size:16px}
+.navrow .back{display:flex;align-items:center;gap:2px;color:var(--mute)}
+.tile{width:40px;height:40px;border-radius:13px;background:var(--s2);display:grid;place-items:center;flex:none}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+
+/* mini ribbon */
+.ribbon{position:relative;height:30px;margin:4px 0}
+.ribbon .track{position:absolute;left:6px;right:6px;top:14px;height:2px;background:var(--line);border-radius:2px}
+.ribbon .done{position:absolute;left:6px;top:14px;height:2px;background:var(--text);border-radius:2px}
+.ribbon .node{position:absolute;top:9px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--mute);transform:translateX(-50%)}
+.ribbon .node.past{border-color:var(--text);background:var(--text)}
+.ribbon .node.dest{border-radius:3px;border-color:var(--text)}
+.ribbon .rd{position:absolute;top:10px;width:10px;height:10px;border-radius:50%;transform:translateX(-50%);box-shadow:0 0 0 2px var(--s1)}
+.ribbon .rd.est{background:transparent!important;border:1.5px dashed currentColor;box-shadow:none}
+.ribbon-labels{position:relative;height:14px;font-size:10.5px;color:var(--mute)}
+.ribbon-labels span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.ribbon-labels span:first-child{transform:none}
+.ribbon-labels span:last-child{transform:translateX(-100%)}
+
+/* map */
+.map{position:absolute;inset:0;z-index:1}
+.map svg{width:100%;height:100%;display:block}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.5);z-index:20}
+
+/* live overlays */
+.strip{position:absolute;top:58px;left:12px;right:12px;z-index:30;padding:14px 16px 14px;border-radius:24px;background:color-mix(in srgb,var(--s1) 92%,transparent);backdrop-filter:blur(20px);border:1px solid var(--line)}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--green)}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px color-mix(in srgb,var(--green) 25%,transparent)}
+.stats3{display:grid;grid-template-columns:1.35fr .8fr .9fr;margin-top:10px;border-top:1px solid var(--line);padding-top:12px}
+.stats3 > div + div{border-left:1px solid var(--line);padding-left:14px}
+.stats3 .v{font-size:17px;font-weight:600;margin-top:4px;letter-spacing:-.01em;white-space:nowrap}
+.stats3 .v.big{font-size:24px;font-weight:500;line-height:1}
+.fab{position:absolute;right:14px;z-index:30;width:48px;height:48px;border-radius:16px;background:var(--s1);border:1px solid var(--line);display:grid;place-items:center}
+.controls{position:absolute;left:0;right:0;bottom:0;z-index:30;background:var(--s1);border-top:1px solid var(--line);border-radius:30px 30px 0 0;padding:16px 14px 34px}
+.qs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.qs button{height:72px;border-radius:18px;background:var(--s2);border:none;color:var(--text);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font:500 12.5px Geist}
+.sosrow{display:grid;grid-template-columns:1fr 1.25fr;gap:8px;margin-top:8px}
+.sos{height:60px;border-radius:18px;border:1.5px solid color-mix(in srgb,var(--red) 70%,transparent);background:color-mix(in srgb,var(--red) 12%,transparent);color:var(--red);font:600 15px Geist;display:flex;align-items:center;justify-content:center;gap:8px}
+.ask{height:60px;border-radius:18px;background:var(--text);color:var(--onprimary);display:flex;align-items:center;justify-content:center;gap:10px;font:600 15px Geist}
+
+/* sheets */
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:40;background:var(--s1);border-radius:32px 32px 0 0;padding:10px 20px 40px;border-top:1px solid var(--line)}
+.handle{width:40px;height:5px;border-radius:3px;background:var(--s3);margin:0 auto 18px}
+.wave{display:inline-flex;gap:3px;align-items:center;height:16px}
+.wave i{width:3px;border-radius:2px;background:var(--amber);animation:w 1s ease-in-out infinite}
+.wave i:nth-child(2){animation-delay:.15s}.wave i:nth-child(3){animation-delay:.3s}.wave i:nth-child(4){animation-delay:.45s}.wave i:nth-child(5){animation-delay:.6s}
+@keyframes w{0%,100%{height:4px}50%{height:16px}}
+@keyframes pulse{0%{r:18;opacity:.5}100%{r:40;opacity:0}}
+.pulse{animation:pulse 2.2s ease-out infinite}
+@media (prefers-reduced-motion:reduce){.wave i,.pulse{animation:none}}
+
+/* lists */
+.list > div{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.list > div:last-child{border-bottom:none}
+.list .name{font-size:15.5px;font-weight:500}
+.list .sub{font-size:12.5px;color:var(--mute);margin-top:2px}
+.list .end{margin-left:auto;text-align:right}
+.tl{position:relative}
+.tl::before{content:"";position:absolute;left:19px;top:24px;bottom:24px;width:2px;background:var(--line)}
+.tl > div{position:relative;display:flex;align-items:center;gap:14px;padding:9px 0}
+.tl .tile{position:relative;z-index:1;border:1px solid var(--line);background:var(--s1)}
+.tabbar{position:absolute;bottom:0;left:0;right:0;height:86px;padding:10px 40px 0;display:flex;justify-content:space-between;border-top:1px solid var(--line);background:var(--bg);z-index:30}
+.tabbar div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:var(--mute);width:64px}
+.tabbar div.on{color:var(--text)}
+.bar{height:6px;border-radius:3px;background:var(--s2);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--text);border-radius:3px}
+.seg{display:grid;grid-template-columns:repeat(18,1fr);gap:3px}
+.seg i{height:8px;border-radius:2px;background:var(--s3)}
+.seg i.on{background:var(--green)}
+</style>
+</head>
+<body>
+
+<!-- ============ icon sprite ============ -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="tea" viewBox="0 0 24 24"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/></symbol>
+    <symbol id="fuel" viewBox="0 0 24 24"><path d="M4 20V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v15"/><path d="M3 20h13"/><path d="M6 8h7"/><path d="M15 9h3l2 2v6a1.5 1.5 0 0 1-3 0v-3h-2"/></symbol>
+    <symbol id="food" viewBox="0 0 24 24"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10"/><path d="M17 21V3c-2 1-3 4-3 7v3h3"/></symbol>
+    <symbol id="flag" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></symbol>
+    <symbol id="wrench" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L4 17l3 3 5.2-5.2a4 4 0 0 0 5.3-5.3l-2.5 2.5-2.5-.5-.5-2.5z"/></symbol>
+    <symbol id="siren" viewBox="0 0 24 24"><path d="M6 18v-5a6 6 0 0 1 12 0v5"/><path d="M4 21h16v-3H4z"/><path d="M12 3v2M4.5 6l1.4 1.4M19.5 6l-1.4 1.4"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></symbol>
+    <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></symbol>
+    <symbol id="phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+    <symbol id="nav" viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8z"/></symbol>
+    <symbol id="locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+    <symbol id="layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+    <symbol id="mega" viewBox="0 0 24 24"><path d="M3 10v4h4l6 4V6L7 10z"/><path d="M17 9a4 4 0 0 1 0 6"/></symbol>
+    <symbol id="share" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></symbol>
+    <symbol id="route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></symbol>
+    <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="nosig" viewBox="0 0 24 24"><path d="M5 20v-2M10 20v-5M15 20v-8M20 20V8"/><path d="M3 4l18 16"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></symbol>
+    <symbol id="volume" viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+    <symbol id="logo" viewBox="0 0 30 30"><path d="M5 23C11 23 11 11 17 11S23 6 26 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="17" cy="11" r="2.6" fill="currentColor" stroke="none"/><circle cx="26" cy="6" r="2.6" fill="currentColor" stroke="none"/><circle cx="5" cy="23" r="3.4" fill="#FFB020" stroke="none"/></symbol>
+  </defs>
+</svg>
+
+<!-- shared map; cloned into every .map -->
+<template id="maptpl">
+<svg viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice">
+  <rect width="390" height="844" fill="var(--map-bg)"/>
+  <g fill="none" stroke="var(--map-contour)" stroke-width="1.2">
+    <path d="M-20 120 C 80 90, 160 160, 260 120 S 380 60, 420 90"/>
+    <path d="M-20 160 C 90 130, 170 200, 270 160 S 390 100, 420 130"/>
+    <path d="M-20 300 C 60 260, 140 330, 220 290 S 360 250, 420 280"/>
+    <path d="M-20 340 C 70 300, 150 370, 230 330 S 370 290, 420 320"/>
+    <path d="M-20 380 C 80 340, 160 410, 240 370 S 380 330, 420 360"/>
+    <path d="M-20 560 C 100 520, 180 600, 280 560 S 380 520, 420 540"/>
+    <path d="M-20 600 C 110 560, 190 640, 290 600 S 390 560, 420 580"/>
+    <path d="M-20 760 C 90 730, 200 790, 300 750 S 400 720, 420 740"/>
+  </g>
+  <path d="M300 -10 C 330 40, 300 70, 340 110 S 400 150, 420 120 L 420 -10Z" fill="var(--map-water)"/>
+  <path d="M0 650 C 40 640, 60 690, 30 720 S -10 760, 0 780Z" fill="var(--map-water)"/>
+  <g fill="none" stroke="var(--map-road)" stroke-width="3" stroke-linecap="round">
+    <path d="M-10 470 C 80 450, 140 520, 200 500 S 330 430, 400 460"/>
+    <path d="M60 -10 C 70 120, 30 220, 90 330 S 120 560, 60 860"/>
+    <path d="M330 200 C 300 320, 360 420, 320 560 S 280 700, 330 860"/>
+    <path d="M-10 250 C 60 240, 120 280, 160 260"/>
+    <path d="M250 640 C 300 650, 350 610, 400 630"/>
+  </g>
+  <g transform="translate(0,-140)" fill="none" stroke-linecap="round">
+    <path d="M120 990 C 140 880, 260 840, 230 760 C 200 640, 110 640, 170 540 C 230 440, 300 420, 250 320 C 200 220, 140 200, 200 120" stroke="var(--map-major)" stroke-width="10"/>
+    <path d="M170 540 C 230 440, 300 420, 250 320 C 200 220, 140 200, 200 120" stroke="var(--route)" stroke-width="3" stroke-dasharray="1 7"/>
+    <path d="M120 990 C 140 880, 260 840, 230 760 C 200 640, 110 640, 170 540" stroke="var(--route-done)" stroke-width="3.5"/>
+  </g>
+</svg>
+</template>
+
+<!-- ============ intro ============ -->
+<section class="intro">
+  <div>
+    <div class="brand"><svg width="30" height="30" style="color:#F2F2EE"><use href="#logo"/></svg>Tailender</div>
+    <h1>Instrument cluster.<br><span style="color:#7C8087">Ride apart, arrive together.</span></h1>
+    <p class="lead">Mockups v1 of the key screens. The app should read like a premium motorcycle's TFT dashboard: calm, dark, precise, and readable in a one-second glance from a handlebar mount. The amber dot in the logo is the tail-ender, the rider nobody leaves behind.</p>
+    <div class="principles">
+      <div><b>One glance, one answer</b>Every riding screen answers a single question.</div>
+      <div><b>Map first, plan on top</b>The ribbon strip puts the plan, the gap and the next stop over the map.</div>
+      <div><b>Glove-proof</b>Riding controls are 60–72 px tall. No swipe-only actions.</div>
+      <div><b>Amber means act</b>Amber is used only when something needs attention.</div>
+      <div><b>Sunlight-ready</b>Night theme for dawn starts, Day theme for afternoon sun.</div>
+    </div>
+  </div>
+  <div class="tokens">
+    <div><div class="lbl">Night / Day</div>
+      <div class="sw-row">
+        <div class="sw"><i style="background:#0C0D0F"></i><span>#0C0D0F</span></div>
+        <div class="sw"><i style="background:#15171A"></i><span>#15171A</span></div>
+        <div class="sw"><i style="background:#F2F2EE"></i><span>#F2F2EE</span></div>
+        <div class="sw"><i style="background:#F6F5F1"></i><span>#F6F5F1</span></div>
+        <div class="sw"><i style="background:#111214"></i><span>#111214</span></div>
+      </div></div>
+    <div><div class="lbl">Signal</div>
+      <div class="sw-row">
+        <div class="sw"><i style="background:#FFB020"></i><span>Amber · act</span></div>
+        <div class="sw"><i style="background:#FF453A"></i><span>SOS</span></div>
+        <div class="sw"><i style="background:#34D399"></i><span>Arrived</span></div>
+      </div></div>
+    <div><div class="lbl">Rider colours (8, one per rider)</div>
+      <div class="dots"><i style="background:var(--r1)"></i><i style="background:var(--r2)"></i><i style="background:var(--r3)"></i><i style="background:var(--r4)"></i><i style="background:var(--r5)"></i><i style="background:var(--r6)"></i><i style="background:var(--r7)"></i><i style="background:var(--r8)"></i></div></div>
+    <div><div class="lbl">Type: Geist + Geist Mono</div>
+      <div class="typesample"><span class="big mono">18 min</span><span class="ui">Numbers use tabular mono<br>so they don't jitter as they update.</span></div></div>
+  </div>
+</section>
+
+<main class="canvas">
+
+<!-- 01 HOME -->
+<div class="frame">
+  <div class="cap"><div class="n">01 · NIGHT</div><h3>Home</h3><p>The next ride gets most of the screen. The mini ribbon previews the plan before you open it.</p></div>
+  <div class="phone night"><div class="island"></div>
+    <div class="status">9:41<span class="r"><svg viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1" opacity=".35"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="17" height="8" rx="2" fill="currentColor"/><rect x="25" y="4" width="2" height="4" rx="1" fill="currentColor" opacity=".4"/></svg></span></div>
+    <div class="pad">
+      <div class="row between" style="height:44px">
+        <div class="brand" style="font-size:20px"><svg width="28" height="28"><use href="#logo"/></svg>Tailender</div>
+        <div class="row gap8"><span class="chip"><svg class="i" style="width:16px;height:16px"><use href="#plus"/></svg>New ride</span><div class="av" style="background:var(--r1)">KR</div></div>
+      </div>
+      <div class="sec" style="margin-top:20px"><span class="label">Next ride · in 2 days</span>
+        <div class="card" style="padding:20px">
+          <div class="row between"><span class="chip">Deccan Riders</span><span class="mono muted" style="font-size:13px">SAT 14 DEC · 05:00</span></div>
+          <div class="h-title" style="margin:16px 0 6px">Srisailam Run</div>
+          <div class="muted" style="font-size:14px">212 km · 4 stops · 18 riders</div>
+          <div style="margin-top:18px">
+            <div class="ribbon"><div class="track"></div>
+              <div class="node past" style="left:6px"></div><div class="node" style="left:23%"></div><div class="node" style="left:43%"></div><div class="node" style="left:65%"></div><div class="node dest" style="left:calc(100% - 6px)"></div></div>
+            <div class="ribbon-labels"><span style="left:0">Hyd</span><span style="left:23%">Chai</span><span style="left:43%">Tiffin</span><span style="left:65%">Fuel</span><span style="left:100%">Srisailam</span></div>
+          </div>
+          <div class="row between" style="margin:20px 0 18px">
+            <div class="stack"><div class="av" style="background:var(--r2)">AR</div><div class="av" style="background:var(--r3)">SA</div><div class="av" style="background:var(--r4)">ME</div><div class="av" style="background:var(--r5)">RA</div><div class="av more">+14</div></div>
+            <span class="muted" style="font-size:13px">3 marshals · sweep Meera</span>
+          </div>
+          <button class="btn primary">Open lobby</button>
+        </div>
+      </div>
+      <div class="sec"><span class="label">Clubs</span>
+        <div class="row gap10">
+          <div class="card" style="flex:1;padding:16px;border-radius:20px"><div class="tile" style="margin-bottom:14px"><svg class="i"><use href="#users"/></svg></div><div style="font-weight:600">Deccan Riders</div><div class="muted" style="font-size:12.5px;margin-top:2px">42 riders · 3 rides/mo</div></div>
+          <div class="card" style="flex:1;padding:16px;border-radius:20px"><div class="tile" style="margin-bottom:14px"><svg class="i"><use href="#tea"/></svg></div><div style="font-weight:600">Sunday Chai Loop</div><div class="muted" style="font-size:12.5px;margin-top:2px">9 riders · weekly</div></div>
+        </div>
+      </div>
+      <div class="sec"><span class="label">Recent</span>
+        <div class="list">
+          <div><div class="tile"><svg class="i"><use href="#route"/></svg></div><div><div class="name">Ananthagiri Hills</div><div class="sub">23 Nov · 8 riders</div></div><div class="end mono" style="font-size:15px">96 km</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="tabbar"><div class="on"><svg class="i"><use href="#route"/></svg>Rides</div><div><svg class="i"><use href="#users"/></svg>Clubs</div><div><svg class="i"><use href="#user"/></svg>Profile</div></div>
+    <div class="homebar"></div>
+  </div>
+</div>
+
+<!-- 02 PLAN -->
+<div class="frame">
+  <div class="cap"><div class="n">02 · NIGHT</div><h3>Plan a ride</h3><p>Stops make up the ride. The AI can draft them from one sentence. The lead assigns co-leads, the sweep and marshals.</p></div>
+  <div class="phone night"><div class="island"></div>
+    <div class="status">9:41<span class="r"><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="17" height="8" rx="2" fill="currentColor"/></svg></span></div>
+    <div class="pad">
+      <div class="navrow"><span class="back"><svg class="i"><use href="#back"/></svg>Rides</span><span style="font-weight:600">Publish</span></div>
+      <div class="h-title" style="margin-top:10px">Srisailam Run</div>
+      <div class="row gap8" style="margin-top:12px"><span class="chip">Sat 14 Dec</span><span class="chip mono">05:00</span><span class="chip">Deccan Riders</span></div>
+      <div class="card row gap10" style="margin-top:18px;padding:14px 16px;border-radius:18px">
+        <svg class="i" style="color:var(--amber)"><use href="#spark"/></svg>
+        <span class="muted" style="font-size:14px;line-height:1.35">“Srisailam, chai twice, tiffin early, fuel before the ghat”</span>
+      </div>
+      <div class="sec" style="margin-top:22px"><span class="label">Stops</span>
+        <div class="tl">
+          <div><div class="tile"><svg class="i"><use href="#pin"/></svg></div><div style="flex:1"><div style="font-weight:500">Gachibowli Stadium</div><div class="muted" style="font-size:12.5px">Start · Gate 2</div></div><div class="mono" style="text-align:right;font-size:14px">05:00<div class="muted" style="font-size:12px">0 km</div></div></div>
+          <div><div class="tile"><svg class="i"><use href="#tea"/></svg></div><div style="flex:1"><div style="font-weight:500">Chai · Kadthal</div><div class="muted" style="font-size:12.5px">Tea · 20 min</div></div><div class="mono" style="text-align:right;font-size:14px">06:10<div class="muted" style="font-size:12px">48 km</div></div></div>
+          <div><div class="tile"><svg class="i"><use href="#food"/></svg></div><div style="flex:1"><div style="font-weight:500">Tiffin · Kalwakurthy</div><div class="muted" style="font-size:12.5px">Breakfast · 40 min</div></div><div class="mono" style="text-align:right;font-size:14px">07:30<div class="muted" style="font-size:12px">92 km</div></div></div>
+          <div><div class="tile"><svg class="i"><use href="#fuel"/></svg></div><div style="flex:1"><div style="font-weight:500">Fuel · Achampet</div><div class="muted" style="font-size:12.5px">Fuel · last pump before ghat</div></div><div class="mono" style="text-align:right;font-size:14px">08:40<div class="muted" style="font-size:12px">138 km</div></div></div>
+          <div><div class="tile" style="background:var(--text);color:var(--bg)"><svg class="i"><use href="#flag"/></svg></div><div style="flex:1"><div style="font-weight:500">Srisailam</div><div class="muted" style="font-size:12.5px">Destination</div></div><div class="mono" style="text-align:right;font-size:14px">11:00<div class="muted" style="font-size:12px">212 km</div></div></div>
+        </div>
+        <div class="row gap8" style="justify-content:center;height:48px;border:1.5px dashed var(--line);border-radius:16px;margin-top:6px;color:var(--mute);font-size:14px"><svg class="i" style="width:18px"><use href="#plus"/></svg>Add stop</div>
+      </div>
+      <div class="sec" style="margin-top:22px"><span class="label">Roles</span>
+        <div class="row gap8" style="flex-wrap:wrap">
+          <span class="chip"><i class="dot" style="background:var(--r1)"></i>Lead · Kiran</span>
+          <span class="chip"><i class="dot" style="background:var(--r2)"></i>Co-lead · Arjun</span>
+          <span class="chip"><i class="dot" style="background:var(--r4)"></i>Sweep · Meera</span>
+          <span class="chip">Marshals · 3</span>
+        </div>
+      </div>
+    </div>
+    <div class="homebar"></div>
+  </div>
+</div>
+
+<!-- 03 LOBBY -->
+<div class="frame">
+  <div class="cap"><div class="n">03 · NIGHT</div><h3>Lobby & check-in</h3><p>Before the start: who's at the meetup point, who's on the way, and one button to roll out.</p></div>
+  <div class="phone night"><div class="island"></div>
+    <div class="status">4:47<span class="r"><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="19" height="8" rx="2" fill="currentColor"/></svg></span></div>
+    <div class="pad">
+      <div class="navrow"><span class="back"><svg class="i"><use href="#back"/></svg>Srisailam Run</span><span class="muted" style="font-size:14px">Lobby</span></div>
+      <div class="card" style="padding:22px;margin-top:10px">
+        <div class="label">Rolling out in</div>
+        <div class="mono" style="font-size:58px;font-weight:500;line-height:1;margin:10px 0 14px">12:40</div>
+        <div class="row gap8 muted" style="font-size:14px"><svg class="i" style="width:18px"><use href="#pin"/></svg>Gachibowli Stadium · Gate 2</div>
+      </div>
+      <div class="sec" style="margin-top:22px">
+        <div class="row between" style="margin-bottom:10px"><span class="label">Checked in</span><span class="mono" style="font-size:15px">14 / 18</span></div>
+        <div class="seg"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="list" style="margin-top:12px">
+        <div><div class="av" style="background:var(--r5)">RA</div><div><div class="name">Ravi</div><div class="sub">Classic 350</div></div><div class="end mono" style="font-size:14px;color:var(--amber)">6 min away</div></div>
+        <div><div class="av" style="background:var(--r6)">NI</div><div><div class="name">Nikhil</div><div class="sub">Duke 390</div></div><div class="end mono" style="font-size:14px;color:var(--amber)">9 min away</div></div>
+        <div><div class="av" style="background:var(--r7)">PR</div><div><div class="name">Pranav</div><div class="sub">Apache RTR 310</div></div><div class="end muted" style="font-size:14px">Not started</div></div>
+        <div><div class="av" style="background:var(--r3)">SA</div><div><div class="name">Sai</div><div class="sub">Himalayan 450</div></div><div class="end row gap8" style="font-size:14px;color:var(--green)"><svg class="i" style="width:18px"><use href="#check"/></svg>Here</div></div>
+      </div>
+    </div>
+    <div style="position:absolute;left:20px;right:20px;bottom:40px;z-index:30">
+      <div class="row gap10" style="height:52px;border-radius:16px;background:var(--s1);border:1px solid var(--line);padding:0 16px;margin-bottom:10px;color:var(--mute);font-size:14.5px"><svg class="i" style="width:20px"><use href="#mega"/></svg>Message everyone…</div>
+      <button class="btn primary">Start ride</button>
+    </div>
+    <div class="homebar"></div>
+  </div>
+</div>
+
+<!-- 04 LIVE MAP -->
+<div class="frame">
+  <div class="cap"><div class="n">04 · NIGHT · HERO</div><h3>Live ride</h3><p>Map first. The strip shows the plan: next stop, how many are there, and the gap. Ravi has no signal, so his position is estimated (dashed).</p></div>
+  <div class="phone night"><div class="island"></div>
+    <div class="map" data-riders="live"></div>
+    <div class="status">6:24<span class="r"><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="14" height="8" rx="2" fill="currentColor"/></svg></span></div>
+    <div class="strip">
+      <div class="row between"><span class="live"><i></i>LIVE</span><span class="mono muted" style="font-size:13px">48 / 212 km</span></div>
+      <div class="ribbon" style="margin-top:10px"><div class="track"></div><div class="done" style="width:21%"></div>
+        <div class="node past" style="left:6px"></div><div class="node" style="left:23%;border-color:var(--text)"></div><div class="node" style="left:43%"></div><div class="node" style="left:65%"></div><div class="node dest" style="left:calc(100% - 6px)"></div>
+        <div class="rd" style="left:23%;background:var(--r1)"></div><div class="rd" style="left:17%;background:var(--r2)"></div><div class="rd" style="left:15%;background:var(--r3)"></div><div class="rd est" style="left:9%;color:var(--r5)"></div><div class="rd" style="left:6.5%;background:var(--r4)"></div></div>
+      <div class="stats3">
+        <div><div class="label">Next</div><div class="v">Chai · Kadthal</div></div>
+        <div><div class="label">Here</div><div class="v mono">9/18</div></div>
+        <div><div class="label">Gap</div><div class="v big mono">18<span style="font-size:14px;color:var(--mute)"> min</span></div></div>
+      </div>
+    </div>
+    <div class="fab" style="bottom:284px"><svg class="i"><use href="#layers"/></svg></div>
+    <div class="fab" style="bottom:228px"><svg class="i"><use href="#locate"/></svg></div>
+    <div class="controls">
+      <div class="qs">
+        <button><svg class="i"><use href="#fuel"/></svg>Fuel</button>
+        <button><svg class="i"><use href="#wrench"/></svg>Puncture</button>
+        <button><svg class="i"><use href="#pause"/></svg>Break</button>
+        <button><svg class="i"><use href="#siren"/></svg>Police</button>
+      </div>
+      <div class="sosrow">
+        <div class="sos">Hold · SOS</div>
+        <div class="ask"><svg class="i"><use href="#mic"/></svg>Hold to ask</div>
+      </div>
+    </div>
+    <div class="homebar"></div>
+  </div>
+</div>
+
+<!-- 05 AI SUGGESTION -->
+<div class="frame">
+  <div class="cap"><div class="n">05 · NIGHT · LEAD VIEW</div><h3>Co-rider suggests, lead approves</h3><p>The gap grew past 20 minutes. The rule engine speaks it in the lead's earphones and offers one-tap approval.</p></div>
+  <div class="phone night"><div class="island"></div>
+    <div class="map" data-riders="live"></div>
+    <div class="scrim"></div>
+    <div class="status" style="z-index:45">6:31<span class="r"><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="13" height="8" rx="2" fill="currentColor"/></svg></span></div>
+    <div class="strip" style="z-index:30">
+      <div class="row between"><span class="live"><i></i>LIVE</span><span class="mono muted" style="font-size:13px">48 / 212 km</span></div>
+      <div class="stats3" style="border-top:none;padding-top:0">
+        <div><div class="label">Next</div><div class="v">Chai · Kadthal</div></div>
+        <div><div class="label">Here</div><div class="v mono">11/18</div></div>
+        <div><div class="label" style="color:var(--amber)">Gap</div><div class="v big mono" style="color:var(--amber)">22<span style="font-size:14px"> min</span></div></div>
+      </div>
+    </div>
+    <div class="sheet">
+      <div class="handle"></div>
+      <div class="row between">
+        <div class="row gap8" style="font-weight:600"><svg class="i" style="color:var(--amber)"><use href="#spark"/></svg>Tailender</div>
+        <div class="row gap8 muted" style="font-size:12.5px"><span class="wave"><i></i><i></i><i></i><i></i><i></i></span>In your earphones</div>
+      </div>
+      <p style="font-size:22px;line-height:1.3;letter-spacing:-.015em;font-weight:500;margin:18px 0 8px">The group has spread to <span class="mono" style="color:var(--amber)">22 min</span>. Ravi and Meera are 9 km behind.</p>
+      <p class="muted" style="font-size:14.5px;line-height:1.45">Ravi has had no signal for 14 min. Estimated near Ibrahimpatnam.</p>
+      <div class="card" style="margin:18px 0;padding:16px;border-radius:18px;background:var(--s2)">
+        <div class="label" style="margin-bottom:8px">Suggestion</div>
+        <div style="font-size:16px;font-weight:500;line-height:1.4">Hold everyone at Chai · Kadthal until they arrive.</div>
+        <div class="row gap12 muted mono" style="font-size:13px;margin-top:8px"><span>ETA 06:48</span><span>· tiffin moves to 07:50</span></div>
+      </div>
+      <button class="btn amber">Approve · notify all</button>
+      <button class="btn ghost" style="margin-top:8px">Dismiss</button>
+      <div class="muted" style="text-align:center;font-size:12px;margin-top:12px">Only the lead and co-leads see suggestions</div>
+    </div>
+  </div>
+</div>
+
+<!-- 06 STOP SHEET (DAY) -->
+<div class="frame">
+  <div class="cap"><div class="n">06 · DAY THEME</div><h3>Stop: who's here, who's coming</h3><p>Arrival is detected automatically. Late or offline riders show their ETA and when they were last seen. The lead moves the group on.</p></div>
+  <div class="phone day"><div class="island"></div>
+    <div class="map" data-riders="stop"></div>
+    <div class="status">6:44<span class="r"><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="12" height="8" rx="2" fill="currentColor"/></svg></span></div>
+    <div class="sheet" style="top:300px;padding-top:10px">
+      <div class="handle"></div>
+      <div class="row between">
+        <div class="row gap12"><div class="tile"><svg class="i"><use href="#tea"/></svg></div><div><div style="font-size:20px;font-weight:600;letter-spacing:-.02em">Chai · Kadthal</div><div class="muted" style="font-size:12.5px">Stop 1 of 4 · planned 06:10 · 48 km</div></div></div>
+      </div>
+      <div class="row between" style="margin:20px 0 10px;align-items:flex-end">
+        <div><span class="mono" style="font-size:44px;font-weight:500;line-height:1">14</span><span class="mono muted" style="font-size:20px">/18</span><span class="muted" style="font-size:14px;margin-left:8px">here</span></div>
+        <div class="stack"><div class="av" style="background:var(--r1)">KR</div><div class="av" style="background:var(--r2)">AR</div><div class="av" style="background:var(--r3)">SA</div><div class="av more">+11</div></div>
+      </div>
+      <div class="seg"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+      <div class="label" style="margin:20px 0 2px">Arriving</div>
+      <div class="list">
+        <div><div class="av" style="background:var(--r6)">NI</div><div><div class="name">Nikhil</div><div class="sub">2.1 km out</div></div><div class="end mono" style="font-size:16px">3 min</div></div>
+        <div><div class="av" style="background:transparent;border:2px dashed var(--r5);color:var(--text)">RA</div><div><div class="name">Ravi</div><div class="sub row gap8"><svg class="i" style="width:14px;height:14px"><use href="#nosig"/></svg>No signal · last seen 06:30</div></div><div class="end mono" style="font-size:16px;color:#B87500">~11 min</div></div>
+        <div><div class="av" style="background:var(--r4)">ME</div><div><div class="name">Meera <span class="muted" style="font-weight:400;font-size:13px">· sweep</span></div><div class="sub">8.6 km out</div></div><div class="end mono" style="font-size:16px">13 min</div></div>
+      </div>
+      <div class="row gap8" style="margin-top:14px">
+        <button class="btn ghost" style="flex:1"><svg class="i" style="width:18px"><use href="#mega"/></svg>Ping late</button>
+        <button class="btn primary" style="flex:1.4">Continue to Tiffin</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 07 STATUS ALERT -->
+<div class="frame">
+  <div class="cap"><div class="n">07 · NIGHT</div><h3>Status alert</h3><p>One tap from Sai reaches everyone and is spoken aloud. The sweep's distance is the first thing shown, because the sweep usually helps.</p></div>
+  <div class="phone night"><div class="island"></div>
+    <div class="map" data-riders="alert"></div>
+    <div class="status">7:12<span class="r"><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="11" height="8" rx="2" fill="currentColor"/></svg></span></div>
+    <div class="strip" style="border-color:color-mix(in srgb,var(--amber) 55%,transparent);padding:18px">
+      <div class="row gap12">
+        <div class="tile" style="background:var(--amber);color:#1A1203;width:48px;height:48px;border-radius:15px"><svg class="i" style="width:26px;height:26px"><use href="#wrench"/></svg></div>
+        <div style="flex:1"><div style="font-size:22px;font-weight:600;letter-spacing:-.02em">Sai · Puncture</div><div class="muted mono" style="font-size:13px;margin-top:2px">07:10 · 3 km past Kadthal</div></div>
+        <svg class="i muted"><use href="#volume"/></svg>
+      </div>
+      <div class="row gap10" style="margin:16px 0;padding:12px 14px;border-radius:14px;background:var(--s2);font-size:14.5px">
+        <div class="av" style="background:var(--r4);width:28px;height:28px;font-size:11px">ME</div>
+        <span><b style="font-weight:600">Meera</b> (sweep) is <span class="mono">1.2 km</span> behind, about <span class="mono">2 min</span></span>
+      </div>
+      <div class="row gap8">
+        <button class="btn ghost" style="flex:1;height:52px"><svg class="i" style="width:19px"><use href="#phone"/></svg>Call</button>
+        <button class="btn ghost" style="flex:1;height:52px"><svg class="i" style="width:19px"><use href="#nav"/></svg>Go to</button>
+        <button class="btn primary" style="flex:1.2;height:52px">I'll help</button>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="qs">
+        <button><svg class="i"><use href="#fuel"/></svg>Fuel</button>
+        <button><svg class="i"><use href="#wrench"/></svg>Puncture</button>
+        <button><svg class="i"><use href="#pause"/></svg>Break</button>
+        <button><svg class="i"><use href="#siren"/></svg>Police</button>
+      </div>
+      <div class="sosrow">
+        <div class="sos">Hold · SOS</div>
+        <div class="ask"><svg class="i"><use href="#mic"/></svg>Hold to ask</div>
+      </div>
+    </div>
+    <div class="homebar"></div>
+  </div>
+</div>
+
+<!-- 08 RECAP (DAY) -->
+<div class="frame">
+  <div class="cap"><div class="n">08 · DAY THEME</div><h3>Ride recap</h3><p>Totals, plus how spread out arrivals were at each stop. That's useful to organizers, and it makes a card worth sharing.</p></div>
+  <div class="phone day"><div class="island"></div>
+    <div class="status">11:42<span class="r"><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="8" height="8" rx="2" fill="currentColor"/></svg></span></div>
+    <div class="pad">
+      <div class="navrow"><span class="back"><svg class="i"><use href="#back"/></svg>Rides</span><svg class="i"><use href="#share"/></svg></div>
+      <div class="label" style="margin-top:10px;color:#1F9D6B">Ride complete</div>
+      <div class="h-title" style="margin-top:6px">Srisailam Run</div>
+      <div class="card" style="margin-top:16px;height:150px;overflow:hidden;position:relative;border-radius:22px">
+        <svg viewBox="0 0 350 150" style="width:100%;height:100%;display:block">
+          <rect width="350" height="150" fill="var(--map-bg)"/>
+          <path d="M290 -5 C 320 30, 300 50, 330 80 S 360 100, 360 90 L360 -5Z" fill="var(--map-water)"/>
+          <path d="M20 130 C 70 125, 80 90, 130 92 S 190 70, 210 60 S 270 50, 300 22" fill="none" stroke="var(--route-done)" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="20" cy="130" r="5" fill="#FFB020"/>
+          <circle cx="95" cy="104" r="4" fill="var(--s1)" stroke="var(--route-done)" stroke-width="2"/>
+          <circle cx="160" cy="86" r="4" fill="var(--s1)" stroke="var(--route-done)" stroke-width="2"/>
+          <circle cx="225" cy="55" r="4" fill="var(--s1)" stroke="var(--route-done)" stroke-width="2"/>
+          <rect x="295" y="17" width="10" height="10" rx="2.5" fill="var(--route-done)"/>
+        </svg>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);margin-top:18px">
+        <div><div class="mono" style="font-size:22px;font-weight:500">212</div><div class="muted" style="font-size:12px">km</div></div>
+        <div><div class="mono" style="font-size:22px;font-weight:500">6:52</div><div class="muted" style="font-size:12px">hours</div></div>
+        <div><div class="mono" style="font-size:22px;font-weight:500">18</div><div class="muted" style="font-size:12px">riders</div></div>
+        <div><div class="mono" style="font-size:22px;font-weight:500">0</div><div class="muted" style="font-size:12px">left behind</div></div>
+      </div>
+      <div class="sec" style="margin-top:22px"><span class="label">Arrival spread</span>
+        <div class="list">
+          <div><div class="tile"><svg class="i"><use href="#tea"/></svg></div><div style="flex:1"><div class="name">Chai · Kadthal</div><div class="bar" style="margin-top:8px;position:relative"><i style="width:44%;margin-left:6%"></i></div></div><div class="end mono" style="font-size:13px">06:04<br><span class="muted">→ 06:52</span></div></div>
+          <div><div class="tile"><svg class="i"><use href="#food"/></svg></div><div style="flex:1"><div class="name">Tiffin · Kalwakurthy</div><div class="bar" style="margin-top:8px"><i style="width:22%;margin-left:4%"></i></div></div><div class="end mono" style="font-size:13px">07:44<br><span class="muted">→ 08:02</span></div></div>
+          <div><div class="tile"><svg class="i"><use href="#flag"/></svg></div><div style="flex:1"><div class="name">Srisailam</div><div class="bar" style="margin-top:8px"><i style="width:16%;margin-left:3%"></i></div></div><div class="end mono" style="font-size:13px">11:28<br><span class="muted">→ 11:41</span></div></div>
+        </div>
+      </div>
+      <button class="btn primary" style="margin-top:16px"><svg class="i" style="width:19px"><use href="#share"/></svg>Share recap card</button>
+    </div>
+    <div class="homebar"></div>
+  </div>
+</div>
+
+</main>
+
+<script>
+// Clone the map into each .map and drop rider dots for that scene.
+const NS = 'http://www.w3.org/2000/svg';
+const C = n => `var(--r${n})`;
+// coordinates are already shifted by the map's -140 translate
+const scenes = {
+  live: { stop: [170,400], riders: [
+      {x:170,y:400,c:1,t:'KR',me:true,cluster:'+8'},
+      {x:200,y:409,c:2,t:'AR',label:'Arjun'}, {x:166,y:363,c:3,t:'SA'},
+      {x:228,y:557,c:5,t:'RA',est:true,label:'Ravi · est 14m'}, {x:194,y:617,c:4,t:'ME',label:'Meera · sweep'} ]},
+  stop: { stop: [170,400], riders: [ {x:170,y:400,c:1,t:'KR',cluster:'+13'}, {x:194,y:470,c:6,t:'NI'}, {x:228,y:557,c:5,t:'RA',est:true}, {x:194,y:617,c:4,t:'ME'} ]},
+  alert:{ stop: [170,400], riders: [ {x:170,y:400,c:1,t:'KR',cluster:'+12'}, {x:166,y:363,c:3,t:'SA',alert:true,label:'Sai · puncture'}, {x:200,y:440,c:4,t:'ME',label:'Meera'} ]}
+};
+function el(tag, attrs, parent){ const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); parent&&parent.appendChild(e); return e; }
+document.querySelectorAll('.map').forEach(m => {
+  const svg = document.getElementById('maptpl').content.firstElementChild.cloneNode(true);
+  m.appendChild(svg);
+  const s = scenes[m.dataset.riders]; const g = el('g',{},svg);
+  // stop pin
+  const [sx,sy] = s.stop;
+  el('rect',{x:sx-46,y:sy-16,width:32,height:32,rx:10,fill:'var(--s1)',stroke:'var(--line)'},g);
+  const u = el('use',{href:'#tea',x:sx-41,y:sy-11,width:22,height:22,fill:'none',stroke:'var(--text)','stroke-width':1.8,'stroke-linecap':'round','stroke-linejoin':'round'},g);
+  const lbl = el('text',{x:sx-50,y:sy+34,'font-size':11,'font-weight':600,fill:'var(--mute)','text-anchor':'middle','font-family':'Geist'},g); lbl.textContent='Chai · Kadthal';
+  // tiffin stop pin (next-next)
+  el('rect',{x:236,y:166,width:28,height:28,rx:9,fill:'var(--s1)',stroke:'var(--line)'},g);
+  el('use',{href:'#food',x:240,y:170,width:20,height:20,fill:'none',stroke:'var(--mute)','stroke-width':1.8,'stroke-linecap':'round'},g);
+  s.riders.forEach(r => {
+    if (r.me) el('circle',{cx:r.x,cy:r.y,r:18,fill:'none',stroke:C(r.c),'stroke-width':2,class:'pulse'},g);
+    if (r.cluster){
+      el('circle',{cx:r.x+14,cy:r.y-12,r:15,fill:C(6),stroke:'var(--bg)','stroke-width':3},g);
+      el('circle',{cx:r.x+24,cy:r.y+4,r:15,fill:C(7),stroke:'var(--bg)','stroke-width':3},g);
+    }
+    if (r.alert) el('circle',{cx:r.x,cy:r.y,r:24,fill:'none',stroke:'var(--amber)','stroke-width':2.5},g);
+    if (r.est){
+      el('circle',{cx:r.x,cy:r.y,r:15,fill:'var(--bg)','fill-opacity':.6,stroke:C(r.c),'stroke-width':2,'stroke-dasharray':'4 3'},g);
+    } else el('circle',{cx:r.x,cy:r.y,r:15,fill:C(r.c),stroke:'var(--bg)','stroke-width':3},g);
+    const t = el('text',{x:r.x,y:r.y+4,'font-size':10.5,'font-weight':700,'text-anchor':'middle','font-family':'Geist',fill:r.est?'var(--text)':'#0C0D0F'},g); t.textContent=r.t;
+    if (r.cluster){
+      el('rect',{x:r.x+30,y:r.y-30,width:30,height:20,rx:10,fill:'var(--text)'},g);
+      const ct = el('text',{x:r.x+45,y:r.y-16,'font-size':11,'font-weight':700,'text-anchor':'middle','font-family':'Geist Mono',fill:'var(--bg)'},g); ct.textContent=r.cluster;
+    }
+    if (r.label){
+      const w = r.label.length*6.4+18;
+      el('rect',{x:r.x+22,y:r.y-11,width:w,height:22,rx:11,fill:'var(--s1)',stroke:'var(--line)'},g);
+      const lt = el('text',{x:r.x+31,y:r.y+4,'font-size':11.5,'font-weight':500,'font-family':'Geist',fill:r.est?'var(--mute)':'var(--text)'},g); lt.textContent=r.label;
+    }
+  });
+});
+</script>
+</body>
+</html>
