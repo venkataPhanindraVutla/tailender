@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- needs native review: machine-drafted Hindi, check every line with a native speaker before launch. -->
+<resources>
+    <!-- Shell -->
+    <string name="nav_rides">राइड्स</string>
+    <string name="nav_clubs">क्लब</string>
+    <string name="nav_profile">प्रोफ़ाइल</string>
+    <string name="rides_empty">आपकी राइड्स यहाँ दिखेंगी</string>
+    <string name="risk_tests">जोखिम टेस्ट</string>
+    <string name="code_boxes_description">साइन-इन कोड, 6 अंक</string>
+
+    <!-- Sign in -->
+    <string name="signin_title">साइन इन करें</string>
+    <string name="signin_lead">Google से एक टैप, या ईमेल पर 6 अंकों का कोड।</string>
+    <string name="signin_google">Google से जारी रखें</string>
+    <string name="signin_or">या</string>
+    <string name="signin_email_label">आपका ईमेल</string>
+    <string name="signin_send">मुझे कोड ईमेल करें</string>
+    <string name="signin_privacy">राइडर्स आपकी लोकेशन सिर्फ़ राइड के दौरान देखते हैं।</string>
+    <string name="code_title">अपना ईमेल देखें</string>
+    <string name="code_sent_to">हमने %1$s पर कोड भेजा है</string>
+    <string name="code_verify">पुष्टि करें और साइन इन करें</string>
+    <string name="code_resend">नया कोड भेजें</string>
+    <string name="code_resend_in">%1$s में नया कोड भेजें</string>
+    <string name="code_change_email">दूसरा ईमेल इस्तेमाल करें</string>
+
+    <!-- First run -->
+    <string name="firstrun_title">राइडर्स आपको किस नाम से बुलाएँ?</string>
+    <string name="firstrun_lead">आपका नाम मैप पर और आपके क्लबों में दिखता है।</string>
+    <string name="firstrun_name_label">आपका नाम</string>
+    <string name="firstrun_continue">जारी रखें</string>
+    <string name="rides_join_club">कोड से क्लब में जुड़ें</string>
+    <string name="rides_plan_first">अपनी पहली राइड प्लान करें</string>
+    <string name="rides_plan_soon">राइड प्लानिंग अगले बिल्ड में आएगी।</string>
+
+    <!-- Profile -->
+    <string name="done">हो गया</string>
+    <string name="back">वापस</string>
+    <string name="stat_rides">राइड्स</string>
+    <string name="stat_distance">दूरी</string>
+    <string name="stat_ride_most">सबसे ज़्यादा साथ</string>
+    <plurals name="rides_count">
+        <item quantity="one">%1$d राइड</item>
+        <item quantity="other">%1$d राइड्स</item>
+    </plurals>
+    <string name="km_value">%1$d km</string>
+    <string name="garage">गैराज</string>
+    <string name="bike_add">अपनी बाइक जोड़ें</string>
+    <string name="bike_add_detail">को-राइडर इसकी रेंज से ईंधन की याद दिलाता है।</string>
+    <string name="bike_range">फुल टैंक पर रेंज · %1$d km</string>
+    <string name="bike_title">आपकी बाइक</string>
+    <string name="bike_name_label">बाइक</string>
+    <string name="bike_range_label">फुल टैंक पर रेंज, km में</string>
+    <string name="bike_save">बाइक सेव करें</string>
+    <string name="your_colour">आपका रंग</string>
+    <string name="colour_label">रंग %1$d, %2$s</string>
+    <string name="colour_hint">अगर राइड पर किसी के पास यह रंग पहले से है, तो आपको अगला खाली रंग मिलेगा।</string>
+    <string-array name="colour_names">
+        <item>नीला</item>
+        <item>कोरल</item>
+        <item>हरा</item>
+        <item>बैंगनी</item>
+        <item>गुलाबी</item>
+        <item>फ़िरोज़ी</item>
+        <item>नींबू-हरा</item>
+        <item>रेतीला</item>
+    </string-array>
+    <string name="emergency_contacts">आपातकालीन संपर्क</string>
+    <string name="emergency_contacts_detail">पहली राइड से पहले सेट करें</string>
+
+    <!-- Settings -->
+    <string name="settings_title">सेटिंग्स</string>
+    <string name="settings_riding">राइडिंग</string>
+    <string name="settings_theme">थीम</string>
+    <string name="theme_automatic">अपने-आप</string>
+    <string name="theme_day">दिन</string>
+    <string name="theme_night">रात</string>
+    <string name="theme_automatic_detail">अपने-आप सूर्योदय और सूर्यास्त के हिसाब से बदलती है, राइड के बीच भी।</string>
+    <string name="settings_glance">ग्लांस मोड</string>
+    <string name="settings_glance_detail">राइड के दौरान बड़े नंबर, कम शब्द।</string>
+    <string name="settings_voice">ईयरफ़ोन में आवाज़</string>
+    <string name="settings_voice_language">आवाज़ की भाषा</string>
+    <string name="settings_privacy">प्राइवेसी</string>
+    <string name="settings_location">लोकेशन</string>
+    <string name="settings_location_detail">सिर्फ़ राइड के दौरान। राइड ख़त्म होते ही बंद।</string>
+    <string name="settings_past_rides">आपकी पिछली राइड्स कौन देख सकता है</string>
+    <string name="visibility_club">क्लब</string>
+    <string name="visibility_riders">जिनके साथ मैंने राइड की है</string>
+    <string name="visibility_only_me">सिर्फ़ मैं</string>
+    <string name="settings_download">मेरा डेटा डाउनलोड करें</string>
+    <string name="sign_out">साइन आउट</string>
+    <string name="delete_account">अकाउंट डिलीट करें</string>
+    <string name="coming_before_launch">लॉन्च से पहले आएगा।</string>
+
+    <!-- Clubs -->
+    <string name="role_lead">लीड</string>
+    <string name="role_co_lead">को-लीड</string>
+    <string name="role_sweep">स्वीप</string>
+    <string name="role_marshal">मार्शल</string>
+    <string name="role_rider">राइडर</string>
+    <string name="club_join">क्लब में जुड़ें</string>
+    <string name="club_code_label">क्लब कोड</string>
+    <string name="club_ask_to_join">जुड़ने का अनुरोध भेजें</string>
+    <string name="club_start">क्लब शुरू करें</string>
+    <string name="club_start_detail">आप इसके लीड होंगे। कोड शेयर करें ताकि राइडर्स जुड़ने का अनुरोध कर सकें।</string>
+    <string name="club_name_label">क्लब का नाम</string>
+    <string name="club_create">क्लब बनाएँ</string>
+    <plurals name="riders_count">
+        <item quantity="one">%1$d राइडर</item>
+        <item quantity="other">%1$d राइडर्स</item>
+    </plurals>
+    <string name="club_your_role">आप %1$s हैं</string>
+    <plurals name="join_requests">
+        <item quantity="one">%1$d जुड़ने का अनुरोध</item>
+        <item quantity="other">%1$d जुड़ने के अनुरोध</item>
+    </plurals>
+    <string name="club_review">देखें</string>
+    <string name="club_upcoming">आने वाली राइड्स</string>
+    <string name="club_no_rides">अभी कोई राइड प्लान नहीं है</string>
+    <string name="club_roles">भूमिकाएँ</string>
+    <plurals name="role_lead_count">
+        <item quantity="one">%1$d लीड</item>
+        <item quantity="other">%1$d लीड</item>
+    </plurals>
+    <plurals name="role_co_lead_count">
+        <item quantity="one">%1$d को-लीड</item>
+        <item quantity="other">%1$d को-लीड</item>
+    </plurals>
+    <plurals name="role_sweep_count">
+        <item quantity="one">%1$d स्वीप</item>
+        <item quantity="other">%1$d स्वीप</item>
+    </plurals>
+    <plurals name="role_marshal_count">
+        <item quantity="one">%1$d मार्शल</item>
+        <item quantity="other">%1$d मार्शल</item>
+    </plurals>
+    <string name="club_members">सदस्य</string>
+    <string name="club_all_members">सभी %1$d</string>
+    <string name="club_code">क्लब कोड</string>
+    <string name="club_share_code">कोड शेयर करें</string>
+    <string name="club_share_text">Tailender पर %1$s से कोड %2$s के साथ जुड़ें</string>
+    <string name="club_plan_ride">राइड प्लान करें</string>
+    <string name="club_leave">क्लब छोड़ें</string>
+    <string name="club_requests_title">जुड़ने के अनुरोध</string>
+    <string name="club_requests_none">कोई इंतज़ार नहीं कर रहा।</string>
+    <string name="club_unnamed_rider">नया राइडर</string>
+    <string name="club_decline">मना करें</string>
+    <string name="club_let_in">शामिल करें</string>
+
+    <!-- Messages -->
+    <string name="msg_enter_full_email">पूरा ईमेल पता लिखें।</string>
+    <string name="msg_wrong_code">यह कोड काम नहीं किया। जाँचें या नया कोड भेजें।</string>
+    <string name="msg_rate_limited">बहुत ज़्यादा कोशिशें। एक मिनट रुकें और नया कोड भेजें।</string>
+    <string name="msg_no_signal">सिग्नल नहीं है। नेटवर्क वापस आने पर फिर कोशिश करें।</string>
+    <string name="msg_something_wrong">कुछ गड़बड़ हो गई। फिर कोशिश करें।</string>
+    <string name="msg_enter_name">अपना नाम लिखें।</string>
+    <string name="msg_enter_bike_name">अपनी बाइक का नाम लिखें।</string>
+    <string name="msg_enter_range">फुल टैंक पर रेंज km में लिखें।</string>
+    <string name="msg_club_name_length">क्लब का नाम 2 से 40 अक्षरों का हो।</string>
+    <string name="msg_already_member">आप पहले से %1$s में हैं।</string>
+    <string name="msg_already_pending">आपका अनुरोध लीड का इंतज़ार कर रहा है।</string>
+    <string name="msg_club_not_found">इस कोड से कोई क्लब नहीं मिला। अपने लीड से कोड जाँचें।</string>
+    <string name="msg_join_requested">अनुरोध भेज दिया। लीड आपको शामिल करेंगे।</string>
+    <string name="msg_last_lead">पहले किसी और को लीड बनाएँ।</string>
+</resources>

@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Tailender</string>
+    <string name="app_name" translatable="false">Tailender</string>
 
     <!-- Shell -->
     <string name="nav_rides">Rides</string>

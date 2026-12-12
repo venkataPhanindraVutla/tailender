@@ -29,5 +29,6 @@ fun TCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> 
 
 /** Small uppercase label above a value or group. */
 @Composable
-fun Eyebrow(text: String, modifier: Modifier = Modifier) =
+fun Eyebrow(text: String, modifier: Modifier = Modifier) {
     Text(text.uppercase(), modifier, style = T.type.eyebrow, color = T.palette.textMuted.color)
+}
