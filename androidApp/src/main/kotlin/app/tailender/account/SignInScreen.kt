@@ -55,7 +55,7 @@ import kotlinx.coroutines.launch
 @Composable
 fun SignInScreen(graph: AppGraph) {
     val scope = rememberCoroutineScope()
-    val model = remember { SignInModel(graph.accounts, scope, System::currentTimeMillis) }
+    val model = remember { SignInModel(graph.accounts, scope, graph.store, System::currentTimeMillis) }
     val state by model.state.collectAsStateWithLifecycle()
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
     val resendAt = (state as? SignInState.CodeSent)?.resendAvailableAtMillis

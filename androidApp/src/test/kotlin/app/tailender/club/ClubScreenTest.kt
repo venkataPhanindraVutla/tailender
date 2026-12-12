@@ -2,6 +2,11 @@ package app.tailender.club
 
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
+import org.junit.Assert.assertEquals
 import app.tailender.theme.Theme
 import app.tailender.ui.theme.TailenderTheme
 import org.junit.Rule
@@ -17,9 +22,11 @@ class ClubScreenTest {
     private fun members(vararg roles: Role, riders: Int = 0) =
         (roles.toList() + List(riders) { Role.rider }).mapIndexed { i, r -> Member("u$i", "Rider $i", r) }
 
+    private var left = 0
+
     private fun show(open: OpenClub) = rule.setContent {
         TailenderTheme(Theme.NIGHT) {
-            ClubContent(open, onReview = {}, onPlan = {}, onMembers = {}, onShare = {}, onLeave = {})
+            ClubContent(open, onReview = {}, onPlan = {}, onMembers = {}, onShare = {}, onLeave = { left++ })
         }
     }
 
@@ -51,5 +58,14 @@ class ClubScreenTest {
         rule.onNodeWithText("1 co-lead").assertExists()
         rule.onNodeWithText("1 sweep").assertExists()
         rule.onNodeWithText("2 marshals").assertExists()
+    }
+
+    @Test
+    fun leaveAsksFirst() {
+        show(OpenClub(hyd, Role.rider, members(Role.lead, Role.rider), emptyList()))
+        rule.onNodeWithText("Leave club").performScrollTo().performClick()
+        assertEquals(0, left)
+        rule.onNodeWithText("Leave Hyderabad Riders?").assertExists()
+        rule.onAllNodesWithText("Leave club").onFirst().assertExists()
     }
 }

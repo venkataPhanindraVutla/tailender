@@ -13,7 +13,9 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -44,18 +46,28 @@ import app.tailender.ui.theme.color
 @Composable
 fun ClubScreen(model: ClubsModel, clubId: String, onBack: () -> Unit, onMembers: () -> Unit) {
     val state by model.state.collectAsStateWithLifecycle()
-    LaunchedEffect(clubId) { if (clubId != PENDING_NEW && state.open?.club?.id != clubId) { model.close(); model.open(clubId) } }
+    LaunchedEffect(clubId) { if (state.open?.club?.id != clubId) { model.close(); model.open(clubId) } }
     // Only show the club this route is for; once it has shown, losing it (the rider left) goes back.
-    val mine = state.open?.takeIf { clubId == PENDING_NEW || it.club.id == clubId }
+    val mine = state.open?.takeIf { it.club.id == clubId }
     var seen by remember { mutableStateOf(false) }
     LaunchedEffect(mine == null) { if (mine != null) seen = true else if (seen) onBack() }
-    val open = mine ?: return
+    val back: @Composable () -> Unit = {
+        IconButton(onBack, Modifier.padding(start = 8.dp)) { Icon(Icons.AutoMirrored.Outlined.ArrowBack, stringResource(R.string.back), tint = T.palette.text.color) }
+    }
+    val open = mine ?: run {
+        // Not loaded (no signal, or no longer a member): still offer a way back, and say why.
+        Column {
+            back()
+            state.message?.let { Text(it.text(), Modifier.padding(horizontal = 20.dp), style = T.type.caption, color = T.palette.textSecondary.color) }
+        }
+        return
+    }
     val context = LocalContext.current
     var reviewing by remember { mutableStateOf(false) }
     var planTapped by remember { mutableStateOf(false) }
     val shareText = stringResource(R.string.club_share_text, open.club.name, open.club.code)
     Column {
-        IconButton(onBack, Modifier.padding(start = 8.dp)) { Icon(Icons.AutoMirrored.Outlined.ArrowBack, stringResource(R.string.back), tint = T.palette.text.color) }
+        back()
         ClubContent(
             open,
             onReview = { reviewing = true },
@@ -73,6 +85,7 @@ fun ClubScreen(model: ClubsModel, clubId: String, onBack: () -> Unit, onMembers:
 }
 
 /** DESIGN-SPEC §6 Clubs: ride ops only. Join requests are the only amber element; a rider sees no requests and no Plan a ride. */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ClubContent(
     open: OpenClub,
@@ -85,6 +98,7 @@ fun ClubContent(
     message: String? = null,
 ) {
     val p = T.palette
+    var confirmLeave by remember { mutableStateOf(false) }
     Screen(open.club.name) {
         Text(
             pluralStringResource(R.plurals.riders_count, open.memberCount, open.memberCount) + " · " + stringResource(R.string.club_your_role, roleName(open.myRole)),
@@ -137,6 +151,16 @@ fun ClubContent(
             TButton(stringResource(R.string.club_plan_ride), onPlan)
             planNote?.let { Text(it, style = T.type.caption, color = p.textSecondary.color) }
         }
-        TTextButton(stringResource(R.string.club_leave), onLeave, color = p.danger.color)
+        TTextButton(stringResource(R.string.club_leave), { confirmLeave = true }, color = p.danger.color)
+    }
+    if (confirmLeave) {
+        ModalBottomSheet(onDismissRequest = { confirmLeave = false }, containerColor = p.surfaceRaised.color) {
+            Column(Modifier.padding(start = 20.dp, end = 20.dp, bottom = 32.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                Text(stringResource(R.string.club_leave_title, open.club.name), style = T.type.section)
+                Text(stringResource(R.string.club_leave_detail), style = T.type.caption, color = p.textSecondary.color)
+                TButton(stringResource(R.string.club_stay), { confirmLeave = false }, kind = ButtonKind.GHOST)
+                TTextButton(stringResource(R.string.club_leave), { confirmLeave = false; onLeave() }, color = p.danger.color)
+            }
+        }
     }
 }

@@ -80,7 +80,7 @@ private fun MainShell(graph: AppGraph) {
     val entry by nav.currentBackStackEntryAsState()
     val route = entry?.destination?.route
     val scope = rememberCoroutineScope()
-    val profile = remember { ProfileModel(graph.accounts, scope) }
+    val profile = remember { ProfileModel(graph.accounts, scope, graph.gate.cachedProfile()) }
     val clubs = remember { ClubsModel(graph.clubs, scope) }
     Column(Modifier.fillMaxSize()) {
         NavHost(nav, startDestination = "rides", modifier = Modifier.weight(1f).statusBarsPadding()) {

@@ -18,8 +18,8 @@ data class ProfileState(
     val maskedPhone: String? get() = maskPhone(profile?.phone)
 }
 
-class ProfileModel(private val repo: AccountRepository, private val scope: CoroutineScope) {
-    private val _state = MutableStateFlow(ProfileState())
+class ProfileModel(private val repo: AccountRepository, private val scope: CoroutineScope, cached: Profile? = null) {
+    private val _state = MutableStateFlow(ProfileState(profile = cached))
     val state: StateFlow<ProfileState> = _state.asStateFlow()
 
     init { reload() }

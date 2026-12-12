@@ -141,6 +141,9 @@
     <string name="club_share_text">Join %1$s on Tailender with code %2$s</string>
     <string name="club_plan_ride">Plan a ride</string>
     <string name="club_leave">Leave club</string>
+    <string name="club_leave_title">Leave %1$s?</string>
+    <string name="club_leave_detail">To come back, a lead has to let you in again.</string>
+    <string name="club_stay">Stay</string>
     <string name="club_requests_title">Join requests</string>
     <string name="club_requests_none">No one is waiting.</string>
     <string name="club_unnamed_rider">New rider</string>

@@ -27,7 +27,7 @@ class FakeAccountRepository : AccountRepository {
     val verified = mutableListOf<Pair<String, String>>()
     var failSend: AuthFailure? = null
     var failVerify: AuthFailure? = null
-    var failProfile: AuthFailure? = null
+    var failProfile: Exception? = null
     var profile = Profile("u1", "Rahul")
     var bike: Bike? = null
     val profileUpdates = mutableListOf<Profile>()

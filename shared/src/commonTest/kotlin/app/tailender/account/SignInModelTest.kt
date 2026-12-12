@@ -2,6 +2,7 @@ package app.tailender.account
 
 import app.tailender.Msg
 import app.tailender.fakes.FakeAccountRepository
+import app.tailender.fakes.MapStore
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
@@ -68,5 +69,17 @@ class SignInModelTest {
         m.sendCode("rahul@gmail.com"); advanceUntilIdle()
         m.verify("482915"); advanceUntilIdle()
         assertEquals(SignInState.SignedIn, m.state.value)
+    }
+
+    @Test
+    fun codeStepSurvivesRestart() = runTest {
+        val store = MapStore()
+        SignInModel(repo, this, store) { now }.sendCode("rahul@gmail.com"); advanceUntilIdle()
+        val again = SignInModel(repo, this, store) { now }
+        val s = assertIs<SignInState.CodeSent>(again.state.value)
+        assertEquals("rahul@gmail.com", s.email)
+        assertEquals(31_000L, s.resendAvailableAtMillis)
+        again.verify("482915"); advanceUntilIdle()
+        assertEquals(null, SignInModel(repo, this, store) { now }.state.value.let { (it as? SignInState.CodeSent)?.email })
     }
 }

@@ -141,6 +141,9 @@
     <string name="club_share_text">Tailender पर %1$s से कोड %2$s के साथ जुड़ें</string>
     <string name="club_plan_ride">राइड प्लान करें</string>
     <string name="club_leave">क्लब छोड़ें</string>
+    <string name="club_leave_title">%1$s छोड़ें?</string>
+    <string name="club_leave_detail">वापस आने के लिए किसी लीड को आपको फिर से शामिल करना होगा।</string>
+    <string name="club_stay">रहने दें</string>
     <string name="club_requests_title">जुड़ने के अनुरोध</string>
     <string name="club_requests_none">कोई इंतज़ार नहीं कर रहा।</string>
     <string name="club_unnamed_rider">नया राइडर</string>

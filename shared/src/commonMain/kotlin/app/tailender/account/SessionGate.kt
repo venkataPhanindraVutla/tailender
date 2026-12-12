@@ -1,6 +1,7 @@
 package app.tailender.account
 
 import app.tailender.settings.KeyValueStore
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -22,6 +23,9 @@ class SessionGate(private val repo: AccountRepository, private val store: KeyVal
         }
     }
 
+    /** The last profile loaded, for screens that open with no signal. */
+    fun cachedProfile(): Profile? = store.get(CACHE)?.let { runCatching { Json.decodeFromString(Profile.serializer(), it) }.getOrNull() }
+
     /** Call after first run saves a name. */
     fun refresh() { scope.launch { route(repo.signedInUserId.value) } }
 
@@ -29,8 +33,10 @@ class SessionGate(private val repo: AccountRepository, private val store: KeyVal
         if (uid == null) { store.remove(CACHE); _destination.value = Destination.SIGN_IN; return }
         val profile = try {
             repo.myProfile().also { store.put(CACHE, Json.encodeToString(Profile.serializer(), it)) }
-        } catch (e: AuthFailure) {
-            store.get(CACHE)?.let { runCatching { Json.decodeFromString(Profile.serializer(), it) }.getOrNull() }?.takeIf { it.id == uid }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) { // no signal, or no profile row yet: never crash the launch
+            cachedProfile()?.takeIf { it.id == uid }
         }
         _destination.value = if (profile == null || profile.displayName.isBlank()) Destination.FIRST_RUN else Destination.HOME
     }

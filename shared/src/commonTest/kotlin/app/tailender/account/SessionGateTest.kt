@@ -35,4 +35,18 @@ class SessionGateTest {
         val gate = SessionGate(repo, MapStore(), backgroundScope); runCurrent()
         assertEquals(Destination.FIRST_RUN, gate.destination.value)
     }
+
+    @Test
+    fun unexpectedErrorDoesNotCrash() = runTest {
+        val repo = FakeAccountRepository().apply { signedInUserId.value = "u1"; failProfile = NoSuchElementException("no profile row") }
+        val gate = SessionGate(repo, MapStore(), backgroundScope); runCurrent()
+        assertEquals(Destination.FIRST_RUN, gate.destination.value)
+    }
+
+    @Test
+    fun cachedProfileIsShared() = runTest {
+        val store = MapStore()
+        val gate = SessionGate(FakeAccountRepository().apply { signedInUserId.value = "u1" }, store, backgroundScope); runCurrent()
+        assertEquals("Rahul", gate.cachedProfile()?.displayName)
+    }
 }

@@ -95,6 +95,9 @@ end $$;
 create trigger on_auth_user_created after insert on auth.users
   for each row execute function public.handle_new_user();
 
+-- Users who signed up before this migration (e.g. M0 test sign-ins) get a profile too.
+insert into public.profiles (id) select id from auth.users on conflict (id) do nothing;
+
 create function public.create_club(p_name text) returns public.clubs
 language plpgsql security definer set search_path = public as $$
 declare

@@ -9,6 +9,7 @@ import io.github.jan.supabase.auth.providers.Google
 import io.github.jan.supabase.auth.providers.builtin.IDToken
 import io.github.jan.supabase.auth.providers.builtin.OTP
 import io.github.jan.supabase.auth.status.SessionStatus
+import io.github.jan.supabase.auth.user.UserInfo
 import io.github.jan.supabase.exceptions.HttpRequestException
 import io.github.jan.supabase.exceptions.RestException
 import io.github.jan.supabase.postgrest.from
@@ -21,14 +22,17 @@ import kotlinx.coroutines.flow.stateIn
 class SupabaseAccountRepository(private val client: SupabaseClient, scope: CoroutineScope) : AccountRepository {
     private val auth = client.auth
 
-    // A stored session whose refresh failed (no signal) still counts as signed in.
+    // A stored session whose refresh failed (no signal) still counts as signed in: read it from storage,
+    // since currentSessionOrNull() is null in that state. Anonymous sessions (M0 risk tests) are not riders.
     override val signedInUserId: StateFlow<String?> = auth.sessionStatus.map {
         when (it) {
-            is SessionStatus.Authenticated -> it.session.user?.id
-            is SessionStatus.RefreshFailure -> auth.currentSessionOrNull()?.user?.id
+            is SessionStatus.Authenticated -> it.session.user?.riderId()
+            is SessionStatus.RefreshFailure -> auth.sessionManager.loadSessionOrNull()?.user?.riderId()
             else -> null
         }
     }.stateIn(scope, SharingStarted.Eagerly, null)
+
+    private fun UserInfo.riderId() = id.takeIf { isAnonymous != true }
 
     private fun uid() = auth.currentUserOrNull()?.id ?: auth.currentSessionOrNull()?.user?.id
         ?: throw AuthFailure(AuthFailure.Reason.OTHER)

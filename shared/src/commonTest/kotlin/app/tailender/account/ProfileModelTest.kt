@@ -38,4 +38,12 @@ class ProfileModelTest {
         m.rename(" Rahul M "); advanceUntilIdle()
         assertEquals("Rahul M", repo.profileUpdates.single().displayName)
     }
+
+    @Test
+    fun offlineShowsCachedProfile() = runTest {
+        val offline = FakeAccountRepository().apply { failProfile = AuthFailure(AuthFailure.Reason.NETWORK) }
+        val m = ProfileModel(offline, this, cached = Profile("u1", "Rahul M", preferredColour = 4)); advanceUntilIdle()
+        assertEquals("Rahul M", m.state.value.profile?.displayName)
+        assertEquals(4, m.state.value.profile?.preferredColour)
+    }
 }

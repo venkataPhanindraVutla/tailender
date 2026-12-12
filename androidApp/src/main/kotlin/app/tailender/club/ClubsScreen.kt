@@ -38,6 +38,13 @@ fun ClubsScreen(model: ClubsModel, onOpen: (String) -> Unit) {
     var code by remember { mutableStateOf("") }
     var creating by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { model.refresh() }
+    // Open a new club only once it exists; if creating fails the rider stays here and sees why.
+    var awaitingNew by remember { mutableStateOf(false) }
+    LaunchedEffect(awaitingNew, state.open, state.busy) {
+        if (!awaitingNew || state.busy) return@LaunchedEffect
+        awaitingNew = false
+        state.open?.let { onOpen(it.club.id) }
+    }
     Screen(stringResource(R.string.nav_clubs)) {
         if (state.clubs.isNotEmpty()) TCard {
             state.clubs.forEach { (club, role) -> TRow(club.name, roleName(role), onClick = { onOpen(club.id) }) }
@@ -64,15 +71,13 @@ fun ClubsScreen(model: ClubsModel, onOpen: (String) -> Unit) {
                     model.close()
                     model.create(name)
                     creating = false
-                    if (name.trim().length in 2..40) onOpen(PENDING_NEW)
+                    awaitingNew = true
                 })
             }
         }
     }
 }
 
-/** Route placeholder: the club screen shows whichever club the model opened last. */
-const val PENDING_NEW = "new"
 
 @Composable
 fun roleName(role: Role): String = stringResource(
