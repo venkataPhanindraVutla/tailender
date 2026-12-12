@@ -33,6 +33,8 @@ class SupabaseAccountRepository(private val client: SupabaseClient, scope: Corou
     private fun uid() = auth.currentUserOrNull()?.id ?: auth.currentSessionOrNull()?.user?.id
         ?: throw AuthFailure(AuthFailure.Reason.OTHER)
 
+    override suspend fun awaitLoaded() = auth.awaitInitialization()
+
     override suspend fun sendEmailCode(email: String) = mapped {
         auth.signInWith(OTP) {
             this.email = normaliseEmail(email)

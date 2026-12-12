@@ -8,4 +8,5 @@ interface ClubRepository {
     suspend fun requestJoin(code: String): JoinResult
     suspend fun review(requestId: String, approve: Boolean)
     suspend fun leave(clubId: String)
+    suspend fun setRole(clubId: String, userId: String, role: Role)
 }

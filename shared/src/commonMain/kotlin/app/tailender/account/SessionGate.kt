@@ -1,0 +1,39 @@
+package app.tailender.account
+
+import app.tailender.settings.KeyValueStore
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+import kotlinx.serialization.json.Json
+
+enum class Destination { LOADING, SIGN_IN, FIRST_RUN, HOME }
+
+/** Decides the first screen. Keeps the last good profile so a signed-in rider with no signal still lands on Home. */
+class SessionGate(private val repo: AccountRepository, private val store: KeyValueStore, private val scope: CoroutineScope) {
+    private val _destination = MutableStateFlow(Destination.LOADING)
+    val destination: StateFlow<Destination> = _destination.asStateFlow()
+
+    init {
+        scope.launch {
+            repo.awaitLoaded()
+            repo.signedInUserId.collect { route(it) }
+        }
+    }
+
+    /** Call after first run saves a name. */
+    fun refresh() { scope.launch { route(repo.signedInUserId.value) } }
+
+    private suspend fun route(uid: String?) {
+        if (uid == null) { store.remove(CACHE); _destination.value = Destination.SIGN_IN; return }
+        val profile = try {
+            repo.myProfile().also { store.put(CACHE, Json.encodeToString(Profile.serializer(), it)) }
+        } catch (e: AuthFailure) {
+            store.get(CACHE)?.let { runCatching { Json.decodeFromString(Profile.serializer(), it) }.getOrNull() }?.takeIf { it.id == uid }
+        }
+        _destination.value = if (profile == null || profile.displayName.isBlank()) Destination.FIRST_RUN else Destination.HOME
+    }
+
+    private companion object { const val CACHE = "profile.cache" }
+}
