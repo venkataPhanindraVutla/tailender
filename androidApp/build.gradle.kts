@@ -46,6 +46,7 @@ android {
         buildConfigField("String", "SUPABASE_URL", secret("SUPABASE_URL"))
         buildConfigField("String", "SUPABASE_ANON_KEY", secret("SUPABASE_ANON_KEY"))
         buildConfigField("String", "MAPS_API_KEY", secret("MAPS_API_KEY"))
+        buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", secret("GOOGLE_WEB_CLIENT_ID"))
         manifestPlaceholders["mapsApiKey"] = localProps.getProperty("MAPS_API_KEY") ?: ""
     }
     buildFeatures {

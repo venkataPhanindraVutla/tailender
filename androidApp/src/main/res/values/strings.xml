@@ -9,6 +9,30 @@
     <string name="risk_tests">Risk tests</string>
     <string name="code_boxes_description">Sign-in code, 6 digits</string>
 
+    <!-- Sign in -->
+    <string name="signin_title">Sign in</string>
+    <string name="signin_lead">One tap with Google, or a 6-digit code by email.</string>
+    <string name="signin_google">Continue with Google</string>
+    <string name="signin_or">or</string>
+    <string name="signin_email_label">Your email</string>
+    <string name="signin_send">Email me a code</string>
+    <string name="signin_privacy">Riders see your location only while a ride is on.</string>
+    <string name="code_title">Check your email</string>
+    <string name="code_sent_to">We sent a code to %1$s</string>
+    <string name="code_verify">Verify and sign in</string>
+    <string name="code_resend">Send a new code</string>
+    <string name="code_resend_in">Send a new code in %1$s</string>
+    <string name="code_change_email">Use a different email</string>
+
+    <!-- First run -->
+    <string name="firstrun_title">What do riders call you?</string>
+    <string name="firstrun_lead">Your name shows on the map and in your clubs.</string>
+    <string name="firstrun_name_label">Your name</string>
+    <string name="firstrun_continue">Continue</string>
+    <string name="rides_join_club">Join a club with a code</string>
+    <string name="rides_plan_first">Plan your first ride</string>
+    <string name="rides_plan_soon">Ride planning arrives in the next build.</string>
+
     <!-- Messages (shared Msg enum) -->
     <string name="msg_enter_full_email">Enter a full email address.</string>
     <string name="msg_wrong_code">That code didn\'t work. Check it or send a new one.</string>

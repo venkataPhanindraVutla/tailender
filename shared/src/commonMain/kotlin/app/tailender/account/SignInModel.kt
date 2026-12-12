@@ -70,6 +70,9 @@ class SignInModel(private val repo: AccountRepository, private val scope: Corout
         }
     }
 
+    /** Google's sheet failed for a reason other than the rider backing out. */
+    fun googleFailed() { _state.value = SignInState.EnterEmail(Notice(Msg.SOMETHING_WRONG)) }
+
     private inline fun update(f: (SignInState.CodeSent) -> SignInState.CodeSent) {
         (_state.value as? SignInState.CodeSent)?.let { _state.value = f(it) }
     }
