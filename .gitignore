@@ -24,3 +24,6 @@ dist/
 
 # Secrets
 iosApp/Configuration/Secrets.xcconfig
+
+# Web config (Supabase keys)
+web/**/config.js

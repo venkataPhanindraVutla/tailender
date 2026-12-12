@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F1114">
+<title>Tailender · web rider test</title>
+<style>
+  :root { color-scheme: dark; --bg:#0F1114; --fg:#F2F2EE; --muted:#8A8F96; --line:#24282D; --accent:#5AA9FF; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:max(16px, env(safe-area-inset-top)) 16px 32px; background:var(--bg); color:var(--fg); font:16px/1.45 -apple-system, system-ui, sans-serif; }
+  h1 { font-size:20px; margin:0 0 4px; } .muted { color:var(--muted); font-size:14px; }
+  .row { display:flex; gap:8px; align-items:center; margin:12px 0; flex-wrap:wrap; }
+  input { flex:1; min-width:0; padding:12px; border-radius:10px; border:1px solid var(--line); background:#16181C; color:var(--fg); font-size:16px; }
+  button { padding:12px 16px; min-height:44px; border-radius:10px; border:0; background:var(--accent); color:#0B0C0E; font-weight:600; font-size:16px; }
+  button.off { background:#24282D; color:var(--fg); }
+  pre { background:#16181C; border:1px solid var(--line); border-radius:10px; padding:12px; white-space:pre-wrap; font:13px/1.5 ui-monospace, Menlo, monospace; }
+  .warn { color:#FFB454; }
+</style>
+</head>
+<body>
+<h1>S5 · Web rider test</h1>
+<div class="muted" id="me"></div>
+<div class="row"><input id="ride" value="test-ride" aria-label="Ride id"><button id="join">Join</button></div>
+<div class="row"><button id="share" class="off" disabled>Share my location while open</button></div>
+<div id="note" class="warn" role="status"></div>
+<pre id="out">Not joined</pre>
+<div class="row"><button id="copy" class="off">Copy results</button><button id="reset" class="off">New test</button></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
