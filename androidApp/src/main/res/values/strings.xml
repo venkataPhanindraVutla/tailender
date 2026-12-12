@@ -33,6 +33,65 @@
     <string name="rides_plan_first">Plan your first ride</string>
     <string name="rides_plan_soon">Ride planning arrives in the next build.</string>
 
+    <!-- Profile -->
+    <string name="done">Done</string>
+    <string name="back">Back</string>
+    <string name="stat_rides">Rides</string>
+    <string name="stat_distance">Distance</string>
+    <string name="stat_ride_most">Rides most with</string>
+    <plurals name="rides_count">
+        <item quantity="one">%1$d ride</item>
+        <item quantity="other">%1$d rides</item>
+    </plurals>
+    <string name="km_value">%1$d km</string>
+    <string name="garage">Garage</string>
+    <string name="bike_add">Add your bike</string>
+    <string name="bike_add_detail">The co-rider uses its range for fuel reminders.</string>
+    <string name="bike_range">Range on a full tank · %1$d km</string>
+    <string name="bike_title">Your bike</string>
+    <string name="bike_name_label">Bike</string>
+    <string name="bike_range_label">Range on a full tank, in km</string>
+    <string name="bike_save">Save bike</string>
+    <string name="your_colour">Your colour</string>
+    <string name="colour_label">Colour %1$d, %2$s</string>
+    <string name="colour_hint">If someone on a ride already has it, you get the next free one.</string>
+    <string-array name="colour_names">
+        <item>blue</item>
+        <item>coral</item>
+        <item>green</item>
+        <item>violet</item>
+        <item>pink</item>
+        <item>cyan</item>
+        <item>lime</item>
+        <item>sand</item>
+    </string-array>
+    <string name="emergency_contacts">Emergency contacts</string>
+    <string name="emergency_contacts_detail">Set up before your first ride</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_riding">Riding</string>
+    <string name="settings_theme">Theme</string>
+    <string name="theme_automatic">Automatic</string>
+    <string name="theme_day">Day</string>
+    <string name="theme_night">Night</string>
+    <string name="theme_automatic_detail">Automatic follows sunrise and sunset, even mid-ride.</string>
+    <string name="settings_glance">Glance mode</string>
+    <string name="settings_glance_detail">Bigger numbers, fewer words while riding.</string>
+    <string name="settings_voice">Voice in earphones</string>
+    <string name="settings_voice_language">Voice language</string>
+    <string name="settings_privacy">Privacy</string>
+    <string name="settings_location">Location</string>
+    <string name="settings_location_detail">Only during a ride. Stops when the ride ends.</string>
+    <string name="settings_past_rides">Who can see your past rides</string>
+    <string name="visibility_club">Club</string>
+    <string name="visibility_riders">Riders I\'ve ridden with</string>
+    <string name="visibility_only_me">Only me</string>
+    <string name="settings_download">Download my data</string>
+    <string name="sign_out">Sign out</string>
+    <string name="delete_account">Delete account</string>
+    <string name="coming_before_launch">Coming before launch.</string>
+
     <!-- Messages (shared Msg enum) -->
     <string name="msg_enter_full_email">Enter a full email address.</string>
     <string name="msg_wrong_code">That code didn\'t work. Check it or send a new one.</string>

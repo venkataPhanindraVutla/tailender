@@ -31,12 +31,16 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import app.tailender.account.Destination
 import app.tailender.account.FirstRunScreen
+import app.tailender.account.ProfileModel
+import app.tailender.account.ProfileScreen
+import app.tailender.settings.SettingsContent
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import app.tailender.account.SignInScreen
 import app.tailender.spike.RiskTestsScreen
 import app.tailender.theme.Theme
 import app.tailender.ui.Screen
 import app.tailender.ui.components.BottomNav
-import app.tailender.ui.components.TTextButton
 import app.tailender.ui.theme.T
 import app.tailender.ui.theme.TailenderTheme
 import app.tailender.ui.theme.color
@@ -71,14 +75,23 @@ private fun MainShell(graph: AppGraph) {
     val nav = rememberNavController()
     val entry by nav.currentBackStackEntryAsState()
     val route = entry?.destination?.route
+    val scope = rememberCoroutineScope()
+    val profile = remember { ProfileModel(graph.accounts, scope) }
     Column(Modifier.fillMaxSize()) {
         NavHost(nav, startDestination = "rides", modifier = Modifier.weight(1f).statusBarsPadding()) {
             composable("rides") { RidesHome(onJoinClub = { nav.navigate("clubs") }) }
             composable("clubs") { Screen(stringResource(R.string.nav_clubs)) {} } // Task 8
-            composable("profile") {
-                Screen(stringResource(R.string.nav_profile)) { // Task 7
-                    if (BuildConfig.DEBUG) TTextButton(stringResource(R.string.risk_tests), { nav.navigate("risk-tests") })
-                }
+            composable("profile") { ProfileScreen(profile, onOpenSettings = { nav.navigate("settings") }, onOpenClubs = { nav.navigate("clubs") }) }
+            composable("settings") {
+                val state by profile.state.collectAsStateWithLifecycle()
+                SettingsContent(
+                    graph.settings,
+                    pastRidesVisibleTo = state.profile?.pastRidesVisibleTo ?: "club",
+                    onVisibility = profile::setPastRidesVisibleTo,
+                    onBack = { nav.popBackStack() },
+                    onSignOut = { scope.launch { runCatching { graph.accounts.signOut() } } },
+                    onRiskTests = if (BuildConfig.DEBUG) ({ nav.navigate("risk-tests") }) else null,
+                )
             }
             composable("risk-tests") { RiskTestsScreen() }
         }
