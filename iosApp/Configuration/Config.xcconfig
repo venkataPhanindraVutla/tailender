@@ -1,0 +1,6 @@
+TEAM_ID=
+BUNDLE_ID=app.tailender
+APP_NAME=Tailender
+
+// Keys live in Secrets.xcconfig (gitignored). Copy Secrets.xcconfig.example.
+#include? "Secrets.xcconfig"

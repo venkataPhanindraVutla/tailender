@@ -20,6 +20,7 @@
 | Club v1 scope | **Ride ops only**: rider list, roles (lead, co-leads, sweep, marshals), check-in at the start, broadcast, live map, stops. Sign-ups and payments stay on WhatsApp/Forms for now |
 | Who pays | **Organizer per event.** Small rides are free. Larger events (e.g. more than 10 riders) are paid |
 | Pilot club | None yet. Finding one is a priority before building. Outreach plan: [PILOT-OUTREACH.md](PILOT-OUTREACH.md) (2026-12-12) |
+| Platforms for the first release | **Android app first; iPhone riders use a web page** (2026-12-12). Bootstrap: no $99 Apple fee yet. The web page lets iPhone riders follow the ride and share their location **only while the page stays open** (screen kept awake). Owner accepts the risk: their dot stops when the screen locks or they switch apps, and everyone sees that honestly. The iOS app is paused, not dropped; the shared core keeps building for iOS |
 | Sign-in | **Google + 6-digit email code** (2026-12-12). Bootstrap: no SMS cost or DLT. WhatsApp or SMS codes later |
 | SOS to emergency contacts | **WhatsApp message + live follow link** through the WhatsApp Business API (2026-12-12). No SMS |
 | Launch market | **India only.** SOS calls 108; numbers by country come with expansion (2026-12-12) |

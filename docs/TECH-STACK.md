@@ -14,6 +14,7 @@ Items marked **(verify)** come from research summaries rather than primary docs.
 | Languages at launch | **English + Hindi** (UI + voice). Telugu and others later |
 | Bluetooth relay | Dropped |
 | SOS to emergency contacts | **WhatsApp Business API** (2026-12-12): a utility template with the rider's name, the status and a live follow link, sent from an Edge Function. Recipients must opt in first, so adding a contact sends them a one-time "reply YES" message. **(verify: India utility-template rate, template approval time, and provider: Meta Cloud API direct vs Gupshup/Interakt)** |
+| Platforms | **Android first; iPhone riders on a web page** (owner, 2026-12-12). The web page uses the same Supabase Realtime channel as the app, browser location (`watchPosition`) and the Screen Wake Lock API, so it shares location only while open and on screen. Accepted risk. The iOS app (SwiftUI) is paused until the Apple Developer Program is paid; the shared core keeps compiling for iOS so it can resume |
 | Maps | **Google Maps Platform** for the map, places and routes (owner, 2026-12-12; replaces MapLibre + PMTiles + Ola). Reason: Ola's terms ban AI use and may exclude safety apps. Cost: free at our scale on India pricing. **Trade-off:** Google maps can't be downloaded for offline use, see Offline |
 
 ## Summary
