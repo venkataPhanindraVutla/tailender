@@ -20,7 +20,7 @@ final class RealtimeSpikeModel: ObservableObject {
         let url = Bundle.main.object(forInfoDictionaryKey: "SUPABASE_URL") as? String ?? ""
         let key = Bundle.main.object(forInfoDictionaryKey: "SUPABASE_ANON_KEY") as? String ?? ""
         configured = !url.isEmpty && !key.isEmpty
-        probe = RealtimeProbe(client: SupabaseFactoryKt.createSupabase(url: configured ? url : "https://example.invalid", anonKey: configured ? key : "none"))
+        probe = RealtimeProbe(client: SupabaseKt.createSupabase(url: configured ? url : "https://example.invalid", anonKey: configured ? key : "none", engine: nil, persistSession: true))
         watchers = [
             probe.watchStatus { [weak self] in self?.status = $0 },
             probe.watchPeers { [weak self] in self?.peers = Array($0).sorted() },

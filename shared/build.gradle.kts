@@ -53,6 +53,7 @@ kotlin {
             api(project.dependencies.platform(libs.supabase.bom))
             api(libs.supabase.auth)
             api(libs.supabase.realtime)
+            api(libs.supabase.postgrest)
         }
         commonTest.dependencies {
             implementation(kotlin("test"))
