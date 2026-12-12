@@ -68,12 +68,8 @@ class ClubsModel(private val repo: ClubRepository, private val scope: CoroutineS
     }
 
     fun leave(clubId: String) = run {
-        try {
-            repo.leave(clubId)
-            _state.value = _state.value.copy(open = null, clubs = repo.myClubs())
-        } catch (e: LastLeadException) {
-            say(Notice(Msg.LAST_LEAD))
-        }
+        repo.leave(clubId)
+        _state.value = _state.value.copy(open = null, clubs = repo.myClubs())
     }
 
     fun dismissMessage() { _state.value = _state.value.copy(message = null) }
@@ -90,7 +86,14 @@ class ClubsModel(private val repo: ClubRepository, private val scope: CoroutineS
     private fun run(block: suspend () -> Unit) {
         _state.value = _state.value.copy(busy = true)
         scope.launch {
-            try { block() } catch (e: Exception) { if (e is kotlinx.coroutines.CancellationException) throw e; say(e.notice()) }
+            try {
+                block()
+            } catch (e: LastLeadException) {
+                say(Notice(Msg.LAST_LEAD))
+            } catch (e: Exception) {
+                if (e is kotlinx.coroutines.CancellationException) throw e
+                say(e.notice())
+            }
             _state.value = _state.value.copy(busy = false)
         }
     }

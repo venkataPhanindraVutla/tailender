@@ -1,7 +1,7 @@
 -- pgTAP: profiles, bikes and clubs with row rules. Run: supabase test db
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(28);
+select plan(34);
 
 -- Helpers: act as a signed-in user, or go back to the test superuser.
 create function pg_temp.login(uid uuid) returns void language plpgsql as $$
@@ -77,6 +77,18 @@ select throws_ok($$ insert into public.bikes (owner_id, name, fuel_range_km) val
 reset role;
 select is((select display_name from public.profiles where id = '33333333-3333-3333-3333-333333333333'), 'Plain Rider', 'other profile unchanged');
 select is((select display_name from public.profiles where id = '44444444-4444-4444-4444-444444444444'), 'Outsider', 'own profile updated');
+
+-- only leads set roles
+select pg_temp.login('22222222-2222-2222-2222-222222222222');
+select throws_ok(format('select public.set_member_role(%L, %L, %L)', (select id from club), '33333333-3333-3333-3333-333333333333', 'marshal'), 'P0001', 'not_allowed', 'a co-lead cannot set roles');
+select pg_temp.login('33333333-3333-3333-3333-333333333333');
+select throws_ok(format('select public.set_member_role(%L, %L, %L)', (select id from club), '33333333-3333-3333-3333-333333333333', 'lead'), 'P0001', 'not_allowed', 'a rider cannot promote themself');
+select pg_temp.login('11111111-1111-1111-1111-111111111111');
+select lives_ok(format('select public.set_member_role(%L, %L, %L)', (select id from club), '33333333-3333-3333-3333-333333333333', 'marshal'), 'the lead makes a rider a marshal');
+select throws_ok(format('select public.set_member_role(%L, %L, %L)', (select id from club), '11111111-1111-1111-1111-111111111111', 'rider'), 'P0001', 'last_lead', 'the only lead cannot step down');
+select throws_ok(format('select public.set_member_role(%L, %L, %L)', (select id from club), '44444444-4444-4444-4444-444444444444', 'marshal'), 'P0001', 'not_found', 'cannot set a role for a non-member');
+reset role;
+select is((select role from public.club_members where user_id = '33333333-3333-3333-3333-333333333333'), 'marshal', 'role is saved');
 
 -- last lead cannot leave
 select pg_temp.login('11111111-1111-1111-1111-111111111111');

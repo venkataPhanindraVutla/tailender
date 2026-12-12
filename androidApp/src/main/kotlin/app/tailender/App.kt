@@ -34,6 +34,10 @@ import app.tailender.account.FirstRunScreen
 import app.tailender.account.ProfileModel
 import app.tailender.account.ProfileScreen
 import app.tailender.settings.SettingsContent
+import app.tailender.club.ClubScreen
+import app.tailender.club.ClubsModel
+import app.tailender.club.ClubsScreen
+import app.tailender.club.MembersScreen
 import androidx.compose.runtime.rememberCoroutineScope
 import kotlinx.coroutines.launch
 import app.tailender.account.SignInScreen
@@ -77,10 +81,15 @@ private fun MainShell(graph: AppGraph) {
     val route = entry?.destination?.route
     val scope = rememberCoroutineScope()
     val profile = remember { ProfileModel(graph.accounts, scope) }
+    val clubs = remember { ClubsModel(graph.clubs, scope) }
     Column(Modifier.fillMaxSize()) {
         NavHost(nav, startDestination = "rides", modifier = Modifier.weight(1f).statusBarsPadding()) {
             composable("rides") { RidesHome(onJoinClub = { nav.navigate("clubs") }) }
-            composable("clubs") { Screen(stringResource(R.string.nav_clubs)) {} } // Task 8
+            composable("clubs") { ClubsScreen(clubs) { id -> nav.navigate("clubs/$id") } }
+            composable("clubs/{id}") { entry ->
+                ClubScreen(clubs, entry.arguments?.getString("id").orEmpty(), onBack = { nav.popBackStack() }, onMembers = { nav.navigate("club-members") })
+            }
+            composable("club-members") { MembersScreen(clubs) { nav.popBackStack() } }
             composable("profile") { ProfileScreen(profile, onOpenSettings = { nav.navigate("settings") }, onOpenClubs = { nav.navigate("clubs") }) }
             composable("settings") {
                 val state by profile.state.collectAsStateWithLifecycle()

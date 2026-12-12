@@ -160,3 +160,22 @@ begin
   end if;
   delete from club_members where club_id = p_club_id and user_id = auth.uid();
 end $$;
+
+-- Only a lead assigns roles (DESIGN-SPEC §1: the lead assigns co-lead, sweep and marshals). A club always keeps a lead.
+create function public.set_member_role(p_club_id uuid, p_user_id uuid, p_role text) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  perform 1 from clubs where id = p_club_id for update;
+  if not exists (select 1 from club_members where club_id = p_club_id and user_id = auth.uid() and role = 'lead') then
+    raise exception 'not_allowed';
+  end if;
+  if not exists (select 1 from club_members where club_id = p_club_id and user_id = p_user_id) then
+    raise exception 'not_found';
+  end if;
+  if p_role <> 'lead'
+     and (select role from club_members where club_id = p_club_id and user_id = p_user_id) = 'lead'
+     and (select count(*) from club_members where club_id = p_club_id and role = 'lead') = 1 then
+    raise exception 'last_lead';
+  end if;
+  update club_members set role = p_role where club_id = p_club_id and user_id = p_user_id;
+end $$;

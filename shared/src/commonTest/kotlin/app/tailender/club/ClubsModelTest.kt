@@ -61,4 +61,13 @@ class ClubsModelTest {
         assertEquals("Club names are 2 to 40 characters.", m.state.value.message?.en)
         assertNull(m.state.value.open)
     }
+
+    @Test
+    fun demotingTheLastLeadIsRefused() = runTest {
+        repo.clubs = listOf(hyd to Role.lead); repo.setRoleFails = true
+        val m = ClubsModel(repo, this); advanceUntilIdle()
+        m.open("c1"); advanceUntilIdle()
+        m.setRole("u0", Role.rider); advanceUntilIdle()
+        assertEquals("Make someone else a lead first.", m.state.value.message?.en)
+    }
 }

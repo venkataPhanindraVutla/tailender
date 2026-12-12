@@ -52,6 +52,7 @@ class FakeClubRepository : ClubRepository {
     var requests = listOf<JoinRequest>()
     var joinResult = JoinResult.REQUESTED
     var leaveFails = false
+    var setRoleFails = false
     var pendingRequestCalls = 0
     val reviewed = mutableListOf<Pair<String, Boolean>>()
 
@@ -62,5 +63,5 @@ class FakeClubRepository : ClubRepository {
     override suspend fun requestJoin(code: String) = joinResult
     override suspend fun review(requestId: String, approve: Boolean) { reviewed += requestId to approve }
     override suspend fun leave(clubId: String) { if (leaveFails) throw LastLeadException() }
-    override suspend fun setRole(clubId: String, userId: String, role: Role) {}
+    override suspend fun setRole(clubId: String, userId: String, role: Role) { if (setRoleFails) throw LastLeadException() }
 }

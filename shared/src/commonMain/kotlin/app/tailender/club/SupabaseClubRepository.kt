@@ -66,7 +66,11 @@ class SupabaseClubRepository(private val client: SupabaseClient) : ClubRepositor
     }
 
     override suspend fun setRole(clubId: String, userId: String, role: Role) = mapped {
-        db.rpc("set_member_role", buildJsonObject { put("p_club_id", clubId); put("p_user_id", userId); put("p_role", role.name) })
-        Unit
+        try {
+            db.rpc("set_member_role", buildJsonObject { put("p_club_id", clubId); put("p_user_id", userId); put("p_role", role.name) })
+            Unit
+        } catch (e: PostgrestRestException) {
+            if (e.error == "last_lead") throw LastLeadException() else throw e
+        }
     }
 }
